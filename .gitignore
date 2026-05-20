@@ -1,0 +1,14 @@
+.DS_Store
+~$*.docx
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/easyocr/*
+!storage/easyocr/.gitkeep
+app/static/processed/*
+!app/static/processed/.gitkeep

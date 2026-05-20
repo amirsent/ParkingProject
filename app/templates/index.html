@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Vision Demo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Parking Vision Demo</p>
+        <h1>Умная парковка</h1>
+        <p class="subtitle">Видео → распознавание номера → решение по шлагбауму</p>
+      </div>
+      <div class="hero-pill" id="detector-pill">Детектор: —</div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Сейчас внутри</span>
+        <strong id="inside-count">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Разрешённых номеров</span>
+        <strong id="allowed-count">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Событий сегодня</span>
+        <strong id="events-today">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Отказов сегодня</span>
+        <strong id="denied-today">0</strong>
+      </article>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel upload-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Обработка видео</p>
+            <h2>Загрузить ролик</h2>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <form class="upload-card" data-direction="entry">
+            <div>
+              <span class="badge entry">Въезд</span>
+              <h3>Видео заезда</h3>
+              <p>Система ищет номер, проверяет доступ и создаёт активную сессию.</p>
+            </div>
+            <label class="file-picker">
+              <input type="file" name="file" accept="video/*" required>
+              <span>Выбрать видео</span>
+            </label>
+            <button type="submit">Обработать въезд</button>
+          </form>
+
+          <form class="upload-card" data-direction="exit">
+            <div>
+              <span class="badge exit">Выезд</span>
+              <h3>Видео выезда</h3>
+              <p>Система закрывает активную сессию и считает время пребывания.</p>
+            </div>
+            <label class="file-picker">
+              <input type="file" name="file" accept="video/*" required>
+              <span>Выбрать видео</span>
+            </label>
+            <button type="submit">Обработать выезд</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Последний анализ</p>
+            <h2>Кадр с распознаванием</h2>
+          </div>
+        </div>
+        <div class="preview-frame">
+          <img id="preview-image" alt="Последний обработанный кадр">
+          <div class="empty-state" id="preview-empty">Пока нет обработанных видео</div>
+        </div>
+        <div class="recognition-meta" id="recognition-meta">
+          Загрузите видео, и здесь появится результат.
+        </div>
+      </section>
+
+      <section class="panel allowed-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">База доступа</p>
+            <h2>Разрешённые номера</h2>
+          </div>
+        </div>
+        <form id="vehicle-form" class="inline-form">
+          <input type="text" name="plate" placeholder="A123BC77" maxlength="9" required>
+          <button type="submit">Добавить</button>
+        </form>
+        <div class="list-shell" id="allowed-vehicles"></div>
+      </section>
+
+      <section class="panel inside-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Территория</p>
+            <h2>Машины внутри</h2>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Въехала</th>
+                <th>На парковке</th>
+              </tr>
+            </thead>
+            <tbody id="active-sessions"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Журнал</p>
+            <h2>История пребываний</h2>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Въезд</th>
+                <th>Выезд</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody id="session-history"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel denied-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Контроль</p>
+            <h2>Отказы</h2>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Тип</th>
+                <th>Причина</th>
+                <th>Время</th>
+              </tr>
+            </thead>
+            <tbody id="denied-events"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="busy-overlay" id="busy-overlay">
+    <div class="spinner"></div>
+    <p>Обрабатываем видео…</p>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
